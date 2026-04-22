@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mhizha Creative Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0f14;
+  --bg2: #13161d;
+  --bg3: #1a1e28;
+  --accent: #4f7fff;
+  --accent2: #7c3aed;
+  --gold: #f59e0b;
+  --text: #e8eaf0;
+  --text-muted: #8892a4;
+  --border: rgba(255,255,255,0.07);
+  --card-bg: #161b26;
+  --nav-h: 70px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* ── TICKER ── */
+.ticker{
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  padding:8px 0;overflow:hidden;white-space:nowrap;
+}
+.ticker-inner{
+  display:inline-flex;gap:60px;animation:tick 30s linear infinite;
+}
+.ticker-inner span{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#fff;}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:1000;
+  background:rgba(13,15,20,.92);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+  height:var(--nav-h);
+  display:flex;align-items:center;
+}
+.nav-inner{
+  max-width:1300px;margin:0 auto;width:100%;
+  padding:0 24px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:22px;font-weight:700;letter-spacing:.05em;
+  color:var(--text);text-decoration:none;
+  display:flex;align-items:center;gap:6px;
+}
+.logo span{color:var(--accent);}
+.logo-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--accent);margin-bottom:-4px;
+}
+.nav-links{display:flex;gap:28px;align-items:center;list-style:none;}
+.nav-links a{
+  font-size:14px;font-weight:500;color:var(--text-muted);
+  text-decoration:none;transition:color .2s;
+}
+.nav-links a:hover{color:var(--text);}
+.nav-right{display:flex;align-items:center;gap:16px;}
+.nav-icon-btn{
+  background:none;border:none;cursor:pointer;
+  color:var(--text-muted);transition:color .2s;padding:6px;
+}
+.nav-icon-btn:hover{color:var(--text);}
+.nav-icon-btn svg{width:20px;height:20px;}
+.nav-cta{
+  background:var(--accent);color:#fff;
+  border:none;padding:9px 20px;border-radius:50px;
+  font-size:13px;font-weight:600;cursor:pointer;
+  text-decoration:none;transition:opacity .2s;
+}
+.nav-cta:hover{opacity:.85;}
+.hamburger{
+  display:none;flex-direction:column;gap:5px;
+  background:none;border:none;cursor:pointer;padding:4px;
+}
+.hamburger span{
+  display:block;width:22px;height:2px;
+  background:var(--text);border-radius:2px;transition:all .3s;
+}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+
+/* Mobile menu */
+.mobile-menu{
+  display:none;position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;
+  background:var(--bg);z-index:999;
+  flex-direction:column;padding:32px 24px;gap:8px;
+  overflow-y:auto;
+}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{
+  font-size:16px;font-weight:500;color:var(--text-muted);
+  text-decoration:none;padding:14px 0;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  transition:color .2s;
+}
+.mobile-menu a:hover{color:var(--text);}
+.mobile-menu-footer{
+  margin-top:auto;padding-top:24px;
+  display:flex;flex-direction:column;gap:12px;
+}
+.mobile-menu-footer a{border:none!important;font-size:14px!important;}
+
+/* ── HERO SLIDER ── */
+.hero{
+  position:relative;overflow:hidden;
+  height:calc(100vh - var(--nav-h));
+  min-height:500px;
+}
+.slide{
+  position:absolute;inset:0;opacity:0;
+  transition:opacity .8s ease;
+  display:flex;align-items:flex-end;padding:0 0 60px 0;
+}
+.slide.active{opacity:1;}
+.slide-bg{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center;
+}
+.slide-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to right,rgba(13,15,20,.88) 40%,rgba(13,15,20,.2));
+}
+.slide-content{
+  position:relative;z-index:2;
+  max-width:1300px;margin:0 auto;width:100%;padding:0 24px;
+}
+.slide-content em{
+  font-family:'Playfair Display',serif;
+  font-style:italic;font-size:clamp(32px,5vw,70px);font-weight:600;
+}
+.slide-content h1{
+  font-size:clamp(32px,5vw,70px);font-weight:700;
+  line-height:1.1;margin-bottom:16px;
+}
+.slide-content p{
+  font-size:clamp(13px,1.5vw,17px);color:var(--text-muted);
+  max-width:480px;margin-bottom:32px;line-height:1.6;
+}
+.slide-dots{
+  position:absolute;bottom:24px;right:24px;
+  display:flex;gap:8px;z-index:10;
+}
+.slide-dots button{
+  width:8px;height:8px;border-radius:50%;border:none;
+  background:rgba(255,255,255,.3);cursor:pointer;transition:all .3s;
+}
+.slide-dots button.active{background:var(--accent);transform:scale(1.2);}
+
+/* ── BTN ── */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 28px;border-radius:50px;
+  font-size:14px;font-weight:600;text-decoration:none;
+  cursor:pointer;border:none;transition:all .25s;
+}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-primary:hover{background:#3a6ae8;}
+.btn-outline{
+  background:transparent;color:var(--text);
+  border:1.5px solid rgba(255,255,255,.25);
+}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);}
+
+/* ── STANDARDS ── */
+.standards{padding:64px 24px;border-bottom:1px solid var(--border);}
+.standards-inner{
+  max-width:1300px;margin:0 auto;
+  display:flex;gap:24px;align-items:flex-start;
+  flex-wrap:wrap;
+}
+.standards-label{
+  flex:0 0 200px;
+}
+.standards-label h2{
+  font-family:'Playfair Display',serif;
+  font-size:28px;font-weight:700;
+  line-height:1.2;
+}
+.standards-label h2 em{font-style:italic;color:var(--accent);}
+.standards-label p{font-size:13px;color:var(--text-muted);margin-top:8px;}
+.standards-items{
+  flex:1;display:grid;
+  grid-template-columns:repeat(4,1fr);gap:24px;
+}
+.std-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;}
+.std-icon{
+  width:52px;height:52px;border-radius:50%;
+  border:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text-muted);
+}
+.std-icon svg{width:22px;height:22px;}
+.std-item h4{font-size:14px;font-weight:600;}
+.std-item p{font-size:12px;color:var(--text-muted);line-height:1.5;}
+
+/* ── SECTION ── */
+section{padding:80px 24px;}
+.section-inner{max-width:1300px;margin:0 auto;}
+.section-header{margin-bottom:48px;}
+.section-header h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(24px,3vw,40px);font-weight:700;
+}
+.section-header h2 em{font-style:italic;color:var(--accent);}
+.section-header p{font-size:14px;color:var(--text-muted);margin-top:8px;max-width:500px;}
+
+/* ── SERVICES GRID ── */
+.services-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;
+}
+.service-card{
+  background:var(--card-bg);border-radius:16px;overflow:hidden;
+  cursor:pointer;transition:transform .25s,box-shadow .25s;
+  border:1px solid var(--border);
+}
+.service-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(79,127,255,.12);}
+.service-card-img{
+  width:100%;height:200px;object-fit:cover;display:block;
+}
+.service-card-body{padding:18px;}
+.service-card-tag{
+  font-size:11px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:6px;
+}
+.service-card-body h3{font-size:16px;font-weight:600;margin-bottom:6px;}
+.service-card-body p{font-size:13px;color:var(--text-muted);line-height:1.5;margin-bottom:14px;}
+.service-card-price{
+  font-size:18px;font-weight:700;color:var(--text);
+}
+.service-card-price span{font-size:12px;color:var(--text-muted);font-weight:400;}
+.card-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:14px;
+}
+.add-btn{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--accent);color:#fff;border:none;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:opacity .2s;
+}
+.add-btn:hover{opacity:.8;}
+.add-btn svg{width:16px;height:16px;}
+.heart-btn{
+  background:none;border:none;cursor:pointer;
+  color:var(--text-muted);transition:color .2s;padding:4px;
+}
+.heart-btn:hover{color:#f43f5e;}
+.heart-btn svg{width:20px;height:20px;}
+
+/* ── PRODUCT DETAIL VIEW ── */
+.detail-view{
+  display:none;
+  position:fixed;inset:0;z-index:2000;
+  background:var(--bg);overflow-y:auto;
+}
+.detail-view.open{display:block;}
+.detail-nav{
+  position:sticky;top:0;z-index:10;
+  background:rgba(13,15,20,.95);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+  padding:16px 24px;display:flex;align-items:center;gap:16px;
+}
+.back-btn{
+  display:flex;align-items:center;gap:8px;
+  background:none;border:none;color:var(--text-muted);
+  cursor:pointer;font-size:14px;font-weight:500;
+  transition:color .2s;padding:8px 16px;
+  border:1.5px solid var(--border);border-radius:50px;
+}
+.back-btn:hover{color:var(--text);border-color:var(--accent);}
+.back-btn svg{width:16px;height:16px;}
+.detail-breadcrumb{
+  font-size:13px;color:var(--text-muted);
+}
+.detail-breadcrumb a{color:var(--text-muted);text-decoration:none;}
+.detail-breadcrumb a:hover{color:var(--accent);}
+.detail-inner{
+  max-width:1200px;margin:0 auto;padding:48px 24px;
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;
+}
+.detail-images .main-img{
+  width:100%;height:420px;object-fit:cover;
+  border-radius:16px;display:block;margin-bottom:12px;
+}
+.thumb-row{display:flex;gap:10px;flex-wrap:wrap;}
+.thumb{
+  width:80px;height:80px;object-fit:cover;border-radius:8px;
+  cursor:pointer;border:2px solid transparent;transition:border-color .2s;
+}
+.thumb.active,.thumb:hover{border-color:var(--accent);}
+.detail-info h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(22px,2.5vw,36px);font-weight:700;margin-bottom:6px;
+}
+.detail-by{font-size:13px;color:var(--accent);margin-bottom:20px;font-weight:600;}
+.detail-price{
+  font-size:32px;font-weight:700;margin-bottom:8px;
+}
+.detail-badge{
+  display:inline-block;font-size:11px;font-weight:600;
+  padding:4px 12px;border-radius:50px;
+  background:rgba(79,127,255,.15);color:var(--accent);
+  margin-bottom:24px;letter-spacing:.08em;text-transform:uppercase;
+}
+.detail-cta-row{display:flex;gap:12px;margin-bottom:28px;flex-wrap:wrap;}
+.detail-cta-row .btn{flex:1;justify-content:center;}
+.detail-badges{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+  background:var(--bg3);border-radius:14px;padding:20px;
+}
+.d-badge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;}
+.d-badge svg{width:28px;height:28px;color:var(--text-muted);}
+.d-badge strong{font-size:13px;font-weight:600;}
+.d-badge small{font-size:11px;color:var(--text-muted);}
+.accordion{margin-top:28px;}
+.acc-item{border-bottom:1px solid var(--border);}
+.acc-header{
+  width:100%;background:none;border:none;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:16px 0;cursor:pointer;color:var(--text);
+  font-size:15px;font-weight:500;
+}
+.acc-header svg{width:18px;height:18px;color:var(--text-muted);transition:transform .3s;flex-shrink:0;}
+.acc-item.open .acc-header svg{transform:rotate(45deg);}
+.acc-body{
+  font-size:14px;color:var(--text-muted);line-height:1.7;
+  max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s;
+}
+.acc-item.open .acc-body{max-height:300px;padding-bottom:16px;}
+.detail-related{padding:48px 24px 80px;max-width:1200px;margin:0 auto;}
+.detail-related h2{
+  font-family:'Playfair Display',serif;font-size:26px;
+  font-weight:700;margin-bottom:28px;
+}
+
+/* ── ABOUT BANNER ── */
+.about-banner{
+  margin:0 24px 80px;border-radius:20px;overflow:hidden;
+  position:relative;padding:60px 48px;
+  background:linear-gradient(135deg,var(--bg3),rgba(79,127,255,.1));
+  border:1px solid var(--border);
+}
+.about-banner-bg{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=1200&q=80') center/cover;
+  opacity:.08;
+}
+.about-banner-content{position:relative;z-index:2;max-width:600px;}
+.about-banner-content h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(24px,3vw,40px);font-weight:700;line-height:1.2;
+  margin-bottom:16px;
+}
+.about-banner-content h2 em{font-style:italic;color:var(--accent);}
+.about-banner-content p{
+  font-size:14px;color:var(--text-muted);line-height:1.7;margin-bottom:28px;
+}
+
+/* ── PORTFOLIO / FEATURED ── */
+.portfolio-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;
+}
+.portfolio-card{
+  background:var(--card-bg);border-radius:16px;overflow:hidden;
+  border:1px solid var(--border);
+  transition:transform .25s,box-shadow .25s;cursor:pointer;
+}
+.portfolio-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(79,127,255,.1);}
+.portfolio-card-img{width:100%;height:220px;object-fit:cover;display:block;}
+.portfolio-card-body{padding:18px;}
+.portfolio-card-body h3{font-size:16px;font-weight:600;margin-bottom:4px;}
+.portfolio-card-body p{font-size:13px;color:var(--text-muted);}
+.portfolio-tag{
+  display:inline-block;font-size:11px;font-weight:600;
+  padding:3px 10px;border-radius:50px;
+  background:rgba(79,127,255,.12);color:var(--accent);margin-bottom:8px;
+}
+
+/* ── VALUES ── */
+.values-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.value-card{
+  background:var(--card-bg);border-radius:16px;
+  padding:32px 28px;border:1px solid var(--border);
+}
+.value-icon{
+  width:48px;height:48px;border-radius:12px;
+  background:rgba(79,127,255,.1);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:18px;
+}
+.value-icon svg{width:24px;height:24px;color:var(--accent);}
+.value-card h3{font-size:18px;font-weight:600;margin-bottom:8px;}
+.value-card p{font-size:13px;color:var(--text-muted);line-height:1.6;}
+
+/* ── FAQ ── */
+.faq-list{max-width:800px;}
+.faq-item{border-bottom:1px solid var(--border);}
+.faq-header{
+  width:100%;background:none;border:none;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 0;cursor:pointer;color:var(--text);
+  font-size:15px;font-weight:500;text-align:left;
+}
+.faq-header svg{width:20px;height:20px;color:var(--text-muted);flex-shrink:0;transition:transform .3s;}
+.faq-item.open .faq-header svg{transform:rotate(45deg);}
+.faq-body{
+  font-size:14px;color:var(--text-muted);line-height:1.7;
+  max-height:0;overflow:hidden;transition:max-height .35s,padding .35s;
+}
+.faq-item.open .faq-body{max-height:300px;padding-bottom:20px;}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--bg2);border-top:1px solid var(--border);
+  padding:60px 24px 32px;
+}
+.footer-inner{
+  max-width:1300px;margin:0 auto;
+  display:grid;grid-template-columns:280px 1fr 1fr 1fr;gap:40px;
+}
+.footer-brand .logo{font-size:20px;margin-bottom:16px;display:inline-flex;}
+.footer-brand p{font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:20px;}
+.footer-social{display:flex;gap:12px;}
+.footer-social a{
+  width:36px;height:36px;border-radius:50%;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text-muted);text-decoration:none;transition:all .2s;
+}
+.footer-social a:hover{border-color:var(--accent);color:var(--accent);}
+.footer-social a svg{width:16px;height:16px;}
+.footer-col h4{font-size:13px;font-weight:600;margin-bottom:16px;letter-spacing:.06em;text-transform:uppercase;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-col ul a{font-size:13px;color:var(--text-muted);text-decoration:none;transition:color .2s;}
+.footer-col ul a:hover{color:var(--text);}
+.footer-bottom{
+  max-width:1300px;margin:40px auto 0;
+  padding-top:24px;border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:12px;
+}
+.footer-bottom p{font-size:12px;color:var(--text-muted);}
+
+/* ── WHATSAPP FLOAT ── */
+.wa-float{
+  position:fixed;bottom:28px;right:28px;z-index:900;
+  width:52px;height:52px;border-radius:50%;
+  background:#25d366;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,.4);
+  transition:transform .2s;
+}
+.wa-float:hover{transform:scale(1.1);}
+.wa-float svg{width:28px;height:28px;}
+
+/* ── FILTER BAR ── */
+.filter-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 0;margin-bottom:32px;
+  border-bottom:1px solid var(--border);
+  flex-wrap:wrap;gap:12px;
+}
+.filter-btn{
+  display:flex;align-items:center;gap:8px;
+  background:none;border:none;color:var(--text-muted);
+  cursor:pointer;font-size:14px;font-weight:500;
+  transition:color .2s;
+}
+.filter-btn:hover{color:var(--text);}
+.filter-btn svg{width:18px;height:18px;}
+.filter-count{font-size:14px;color:var(--text-muted);}
+.filter-count strong{color:var(--text);}
+.sort-btn{
+  display:flex;align-items:center;gap:6px;
+  background:none;border:none;color:var(--text-muted);
+  cursor:pointer;font-size:14px;font-weight:500;
+}
+.sort-btn svg{width:16px;height:16px;}
+
+/* ── PAGE HERO ── */
+.page-hero{
+  position:relative;padding:100px 24px 60px;
+  overflow:hidden;
+}
+.page-hero-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(79,127,255,.1),rgba(124,58,237,.05));
+}
+.page-hero-inner{position:relative;z-index:2;max-width:1300px;margin:0 auto;text-align:center;}
+.page-hero-inner h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px,5vw,64px);font-weight:700;margin-bottom:16px;
+}
+.page-hero-inner p{
+  font-size:16px;color:var(--text-muted);max-width:550px;margin:0 auto;
+}
+
+/* ── CATEGORY HEADER ── */
+.cat-header{
+  position:relative;overflow:hidden;
+  padding:80px 24px 50px;margin-bottom:0;
+}
+.cat-header-bg{
+  position:absolute;inset:0;background-size:cover;background-position:center;
+}
+.cat-header-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(13,15,20,.6),rgba(13,15,20,.95));
+}
+.cat-header-content{
+  position:relative;z-index:2;
+  max-width:1300px;margin:0 auto;text-align:center;
+}
+.cat-header-content h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(28px,4vw,56px);font-weight:700;margin-bottom:12px;
+}
+.cat-header-content p{font-size:15px;color:var(--text-muted);max-width:520px;margin:0 auto;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .footer-inner{grid-template-columns:1fr 1fr;}
+  .footer-brand{grid-column:1/-1;}
+  .values-grid{grid-template-columns:repeat(2,1fr);}
+  .standards-items{grid-template-columns:repeat(2,1fr);}
+  .detail-inner{grid-template-columns:1fr;gap:36px;}
+  .detail-images .main-img{height:320px;}
+}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+  .standards-label{flex:0 0 100%;}
+  .standards-items{grid-template-columns:repeat(2,1fr);}
+  .values-grid{grid-template-columns:1fr;}
+  .footer-inner{grid-template-columns:1fr 1fr;}
+  .footer-brand{grid-column:1/-1;}
+  .about-banner{margin:0 16px 60px;padding:40px 24px;}
+  .ticker-inner span{font-size:11px;}
+  .service-card-img{height:180px;}
+}
+@media(max-width:480px){
+  section{padding:60px 16px;}
+  .standards{padding:48px 16px;}
+  .filter-bar{padding:12px 0;}
+  .footer-inner{grid-template-columns:1fr;}
+  .standards-items{grid-template-columns:repeat(2,1fr);}
+  .detail-inner{padding:24px 16px;}
+  .detail-badges{grid-template-columns:repeat(3,1fr);}
+  .detail-nav{padding:12px 16px;}
+}
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="ticker">
+    <span>Creative Design</span><span>•</span>
+    <span>Business Flyers</span><span>•</span>
+    <span>Social Media Ads</span><span>•</span>
+    <span>Event Posters</span><span>•</span>
+    <span>Brand Identity</span><span>•</span>
+    <span>Promotional Banners</span><span>•</span>
+    <span>Corporate Designs</span><span>•</span>
+    <span>Fast Turnaround</span><span>•</span>
+    <span>Harare, Zimbabwe</span><span>•</span>
+    <span>Creative Design</span><span>•</span>
+    <span>Business Flyers</span><span>•</span>
+    <span>Social Media Ads</span><span>•</span>
+    <span>Event Posters</span><span>•</span>
+    <span>Brand Identity</span><span>•</span>
+    <span>Promotional Banners</span><span>•</span>
+    <span>Corporate Designs</span><span>•</span>
+    <span>Fast Turnaround</span><span>•</span>
+    <span>Harare, Zimbabwe</span><span>•</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo" onclick="showHome()">
+      MHIZHA<span>.</span>
+      <div class="logo-dot"></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showHome();return false;">Home</a></li>
+      <li><a href="#services-section">Services</a></li>
+      <li><a href="#portfolio-section">Portfolio</a></li>
+      <li><a href="#about-section">About</a></li>
+      <li><a href="#faq-section">FAQ</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="nav-icon-btn" title="Search">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="nav-icon-btn" title="Wishlist">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </button>
+      <a href="tel:+263719311861" class="nav-cta">Get Quote</a>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="showHome();closeMenu();">Home</a>
+  <a href="#services-section" onclick="closeMenu()">Services</a>
+  <a href="#portfolio-section" onclick="closeMenu()">Portfolio</a>
+  <a href="#about-section" onclick="closeMenu()">About Us</a>
+  <a href="#faq-section" onclick="closeMenu()">FAQ</a>
+  <div class="mobile-menu-footer">
+    <a href="tel:+263719311861" onclick="closeMenu()">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.08 6.08l1.06-.06a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      +263 71 931 1861
+    </a>
+    <a href="https://wa.me/263719311861" onclick="closeMenu()">WhatsApp Us</a>
+  </div>
+</div>
+
+<!-- ===== HOME PAGE ===== -->
+<div id="homePage">
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+  <div class="slide active" id="slide0">
+    <div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1400&q=80')"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <h1><em>Mhizha</em> Creative<br>Agency</h1>
+      <p>Zimbabwe's premier creative design studio. Business flyers, social media ads, event posters & more — crafted with intention.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="#services-section" class="btn btn-primary">Discover Services</a>
+        <a href="https://wa.me/263719311861" class="btn btn-outline" target="_blank">WhatsApp Us</a>
+      </div>
+    </div>
+  </div>
+  <div class="slide" id="slide1">
+    <div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1542744094-3a31f272c490?w=1400&q=80')"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <h1>Your Brand,<br><em>Elevated.</em></h1>
+      <p>From concept to creation — we build brand identities that stand out. Fast turnaround, affordable pricing.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="#services-section" class="btn btn-primary">View Services</a>
+        <a href="#portfolio-section" class="btn btn-outline">See Our Work</a>
+      </div>
+    </div>
+  </div>
+  <div class="slide-dots">
+    <button class="active" onclick="goSlide(0)"></button>
+    <button onclick="goSlide(1)"></button>
+  </div>
+</section>
+
+<!-- STANDARDS -->
+<div class="standards">
+  <div class="standards-inner">
+    <div class="standards-label">
+      <h2>The <em>Mhizha</em><br>Standard</h2>
+      <p>Provenance and quality, no compromise.</p>
+    </div>
+    <div class="standards-items">
+      <div class="std-item">
+        <div class="std-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h4>Creative &amp; Modern</h4>
+        <p>Designs that turn heads and build brands.</p>
+      </div>
+      <div class="std-item">
+        <div class="std-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h4>Fast Turnaround</h4>
+        <p>Quick delivery without compromising quality.</p>
+      </div>
+      <div class="std-icon-wrap std-item">
+        <div class="std-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h4>Locally Trusted</h4>
+        <p>Serving Harare and all of Zimbabwe.</p>
+      </div>
+      <div class="std-item">
+        <div class="std-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <h4>Feel Great Results</h4>
+        <p>Empowering your brand with visuals that convert.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2><em>Our</em> Services</h2>
+      <p>Professional creative solutions for every business need in Zimbabwe and beyond.</p>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-btn">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+        Filters
+      </button>
+      <span class="filter-count">Showing <strong>24</strong> services</span>
+      <button class="sort-btn">
+        Sort
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+    </div>
+    <div class="services-grid" id="servicesGrid"></div>
+  </div>
+</section>
+
+<!-- ABOUT BANNER -->
+<div class="about-banner" id="about-section">
+  <div class="about-banner-bg"></div>
+  <div class="about-banner-content">
+    <h2><em>Knowledge</em> is Power</h2>
+    <p>We share the story behind every design, the purpose behind every project, and the values driving every brand. It's about empowering intentional creativity.</p>
+    <a href="#services-section" class="btn btn-primary">
+      View Our Work
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- PORTFOLIO -->
+<section id="portfolio-section" style="background:var(--bg2);">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2><em>Featured</em> Work</h2>
+      <p>A curated selection of our finest creative projects.</p>
+    </div>
+    <div class="portfolio-grid" id="portfolioGrid"></div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section>
+  <div class="section-inner">
+    <div class="section-header">
+      <h2><em>Wellness</em> of Your Brand</h2>
+      <p>Three pillars that define everything we create.</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-5"/></svg>
+        </div>
+        <h3>A New Expression of Creativity</h3>
+        <p>Mhizha simplifies the path to brand excellence. In a world overwhelmed by generic visuals, we offer clarity — a collection that is clean, professional, and effective.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <h3>Thoughtful Standards</h3>
+        <p>Every design from Mhizha is globally-inspired and meticulously crafted. With unwavering standards — ethical practices, strong aesthetics, measurable impact.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Join The Movement</h3>
+        <p>We invite our community to rediscover a simpler, more intuitive expression of brand identity. A business lived with presence, ease, and purposeful design.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq-section" style="background:var(--bg2);">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2><em>Frequently</em> Asked Questions</h2>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+</div><!-- end homePage -->
+
+<!-- ===== SERVICE DETAIL VIEW ===== -->
+<div class="detail-view" id="detailView">
+  <div class="detail-nav">
+    <button class="back-btn" onclick="closeDetail()">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      Back to Services
+    </button>
+    <span class="detail-breadcrumb">
+      <a href="#" onclick="closeDetail();return false;">Home</a> / <span id="detailBreadcrumb">Service</span>
+    </span>
+  </div>
+  <div class="detail-inner">
+    <div class="detail-images">
+      <img id="detailMainImg" src="" alt="" class="main-img">
+      <div class="thumb-row" id="detailThumbs"></div>
+    </div>
+    <div class="detail-info">
+      <p class="detail-by" id="detailTag">MHIZHA CREATIVE</p>
+      <h1 id="detailTitle">Service Name</h1>
+      <div class="detail-price" id="detailPrice">US$00</div>
+      <div class="detail-badge" id="detailBadge">Available</div>
+      <div class="detail-cta-row">
+        <a href="https://wa.me/263719311861" target="_blank" class="btn btn-primary">Order on WhatsApp</a>
+        <a href="tel:+263719311861" class="btn btn-outline">Call Us</a>
+      </div>
+      <div class="detail-badges">
+        <div class="d-badge">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          <strong>Professional</strong>
+          <small>Expert-level quality</small>
+        </div>
+        <div class="d-badge">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <strong>Fast Delivery</strong>
+          <small>Quick turnaround</small>
+        </div>
+        <div class="d-badge">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-1M4 12l8 4 8-4M12 2v10"/></svg>
+          <strong>Digital Files</strong>
+          <small>High resolution</small>
+        </div>
+      </div>
+      <div class="accordion" id="detailAccordion">
+        <div class="acc-item">
+          <button class="acc-header" onclick="toggleAcc(this)">
+            Description
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <div class="acc-body" id="detailDesc">Full description here.</div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-header" onclick="toggleAcc(this)">
+            What's Included
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <div class="acc-body" id="detailIncludes">Includes information.</div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-header" onclick="toggleAcc(this)">
+            Mhizha Standard
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <div class="acc-body">Every project is delivered with Mhizha's commitment to exceptional quality, fast turnaround, and designs that truly represent your brand. We don't just design — we elevate.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- FAQ in detail -->
+  <div style="max-width:1200px;margin:0 auto;padding:0 24px 24px;">
+    <h2 style="font-family:'Playfair Display',serif;font-size:32px;text-align:center;margin-bottom:40px;">
+      <em style="font-style:italic;color:var(--accent);">Frequently</em> Asked Questions
+    </h2>
+    <div class="faq-list" id="detailFaqList" style="max-width:100%;"></div>
+  </div>
+  <!-- Related services -->
+  <div class="detail-related">
+    <h2>Related Services</h2>
+    <div class="services-grid" id="relatedServices"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="mainFooter">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="logo" onclick="showHome()">MHIZHA<span>.</span></a>
+      <p>Zimbabwe's premier creative agency. We craft bold, purposeful designs that help businesses stand out in a crowded world.</p>
+      <div class="footer-social">
+        <a href="https://wa.me/263719311861" target="_blank" title="WhatsApp">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        </a>
+        <a href="#" title="Facebook">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="#" title="Instagram">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services-section">Business Flyers</a></li>
+        <li><a href="#services-section">Event Posters</a></li>
+        <li><a href="#services-section">Social Media Ads</a></li>
+        <li><a href="#services-section">Promotional Banners</a></li>
+        <li><a href="#services-section">Corporate Designs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about-section">About Us</a></li>
+        <li><a href="#portfolio-section">Our Portfolio</a></li>
+        <li><a href="#faq-section">FAQ</a></li>
+        <li><a href="https://wa.me/263719311861" target="_blank">WhatsApp Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+263719311861">+263 71 931 1861</a></li>
+        <li><a href="tel:+263780962449">+263 78 096 2449</a></li>
+        <li><a href="#">Harare, Zimbabwe</a></li>
+        <li><a href="#">Open 24 Hours</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Mhizha Creative Agency. All rights reserved.</p>
+    <p>Harare, Zimbabwe</p>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/263719311861" class="wa-float" target="_blank" title="Chat on WhatsApp">
+  <svg fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// ── DATA ──
+const SERVICES = [
+  {
+    id:1, tag:'MHIZHA CREATIVE', title:'Business Flyer Design',
+    price:'US$10', badge:'Available',
+    img:'https://images.unsplash.com/photo-1572021335469-31706a17aaef?w=600&h=400&fit=crop&q=80',
+    imgs:[
+      'https://images.unsplash.com/photo-1572021335469-31706a17aaef?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1613909207039-6b173b755cc1?w=600&h=400&fit=crop&q=80',
+    ],
+    desc:'Professional business flyer designs crafted to promote your brand, products, or services. We create eye-catching flyers that communicate your message clearly and beautifully.',
+    includes:'2 design concepts, unlimited revisions, high-resolution print-ready file (PDF, PNG), digital version for social media.',
+  },
+  {
+    id:2, tag:'MHIZHA CREATIVE', title:'Event Poster Design',
+    price:'US$15', badge:'Available',
+    img:'https://images.unsplash.com/photo-1586208958839-06c129ffd9b7?w=600&h=400&fit=crop&q=80',
+    imgs:[
+      'https://images.unsplash.com/photo-1586208958839-06c129ffd9b7?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&h=400&fit=crop&q=80',
+    ],
+    desc:'Stunning event posters designed to attract attention and drive attendance. Perfect for concerts, corporate events, parties, seminars, and more.',
+    includes:'3 design concepts, unlimited revisions, print-ready and digital formats, social media optimised sizes.',
+  },
+  {
+    id:3, tag:'MHIZHA CREATIVE', title:'Social Media Ad Design',
+    price:'US$12', badge:'Available',
+    img:'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=600&h=400&fit=crop&q=80',
+    imgs:[
+      'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop&q=80',
+    ],
+    desc:'Scroll-stopping social media ad designs for Facebook, Instagram, Twitter, and more. We create ads that convert viewers into customers.',
+    includes:'Post, story & cover designs, 3 platform sizes, source file, up to 3 revisions.',
+  },
+  {
+    id:4, tag:'MHIZHA CREATIVE', title:'Promotional Banner',
+    price:'US$18', badge:'Available',
+    img:'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=600&h=400&fit=crop&q=80',
+    imgs:[
+      'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1573164574572-cb89e39749b4?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1542744094-3a31f272c490?w=600&h=400&fit=crop&q=80',
+    ],
+    desc:'Large-format promotional banners for outdoor and indoor use. Designed to grab attention from a distance with bold typography and striking visuals.',
+    includes:'Roll-up, billboard, and pull-up banner formats, print-ready files, digital delivery.',
+  },
+  {
+    id:5, tag:'MHIZHA CREATIVE', title:'Corporate Design Package',
+    price:'US$45', badge:'Available',
+    img:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=400&fit=crop&q=80',
+    imgs:[
+      'https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1487017159836-4e23ece2e4cf?w=600&h=400&fit=crop&q=80',
+    ],
+    desc:'Complete corporate design package including letterhead, business cards, email signature, and branded document templates for a cohesive professional image.',
+    includes:'Letterhead, business card, email signature, 2 document templates, brand guidelines PDF.',
+  },
+  {
+    id:6, tag:'MHIZHA CREATIVE', title:'Logo Design',
+    price:'US$25', badge:'Available',
+    img:'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&h=400&fit=crop&q=80',
+    imgs:[
+      'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1541560052-77ec1bbc09f7?w=600&h=400&fit=crop&q=80',
+    ],
+    desc:'Unique, memorable logo designs that capture your brand\'s essence. We create logos that are versatile, timeless, and perfectly represent your business identity.',
+    includes:'3 logo concepts, unlimited revisions, vector files (AI, EPS, SVG), PNG & PDF formats, full ownership rights.',
+  },
+  {
+    id:7, tag:'MHIZHA CREATIVE', title:'Menu Design',
+    price:'US$20', badge:'Available',
+    img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&h=400&fit=crop&q=80',
+    imgs:[
+      'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=600&h=400&fit=crop&q=80',
+    ],
+    desc:'Beautiful restaurant and café menu designs that showcase your offerings in style. We design menus that enhance your dining experience and brand image.',
+    includes:'Up to 2-page menu, print-ready PDF, digital version, up to 3 revisions.',
+  },
+  {
+    id:8, tag:'MHIZHA CREATIVE', title:'Brand Identity Package',
+    price:'US$80', badge:'Available',
+    img:'https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=600&h=400&fit=crop&q=80',
+    imgs:[
+      'https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=400&fit=crop&q=80',
+    ],
+    desc:'Comprehensive brand identity package including logo, colour palette, typography guide, business card, letterhead, and brand usage guidelines.',
+    includes:'Full logo suite, brand guidelines, business card, letterhead, social media templates, digital and print assets.',
+  },
+  {
+    id:9, tag:'MHIZHA CREATIVE', title:'Certificate Design',
+    price:'US$15', badge:'Available',
+    img:'https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=600&h=400&fit=crop&q=80',
+    imgs:[
+      'https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1532153975070-2e9ab71f1b14?w=600&h=400&fit=crop&q=80',
+    ],
+    desc:'Elegant certificate designs for awards, achievements, completion, and appreciation. Professional certificates that convey prestige and recognition.',
+    includes:'Print-ready certificate, editable template, landscape and portrait versions.',
+  },
+  {
+    id:10, tag:'MHIZHA CREATIVE', title:'Brochure Design',
+    price:'US$22', badge:'Available',
+    img:'https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=600&h=400&fit=crop&q=80',
+    imgs:[
+      'https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1557804506-669a67965ba0?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=600&h=400&fit=crop&q=80',
+    ],
+    desc:'Professional bi-fold and tri-fold brochures to showcase your products, services, or company profile. Perfect for events, direct mail, and customer handouts.',
+    includes:'Bi-fold or tri-fold layout, both sides, print-ready PDF, up to 3 revisions.',
+  },
+  {
+    id:11, tag:'MHIZHA CREATIVE', title:'T-Shirt & Apparel Design',
+    price:'US$18', badge:'Available',
+    img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&h=400&fit=crop&q=80',
+    imgs:[
+      'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1562157873-818bc0726f68?w=600&h=400&fit=crop&q=80',
+    ],
+    desc:'Creative t-shirt and apparel graphics for teams, events, businesses, and personal brands. We design graphics that look great on any garment.',
+    includes:'Front and back designs, mockup previews, print-ready files, vector formats.',
+  },
+  {
+    id:12, tag:'MHIZHA CREATIVE', title:'YouTube Channel Art',
+    price:'US$14', badge:'Available',
+    img:'https://images.unsplash.com/photo-1611162618071-b39a2ec055fb?w=600&h=400&fit=crop&q=80',
+    imgs:[
+      'https://images.unsplash.com/photo-1611162618071-b39a2ec055fb?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&h=400&fit=crop&q=80',
+    ],
+    desc:'Professional YouTube channel branding including channel art, profile picture, thumbnail templates, and end screen designs to grow your online presence.',
+    includes:'Channel banner, profile image, 3 thumbnail templates, end screen template.',
+  },
+  {
+    id:13, tag:'MHIZHA CREATIVE', title:'Business Card Design',
+    price:'US$10', badge:'Available',
+    img:'https://images.unsplash.com/photo-1503235930437-8c6293ba41f5?w=600&h=400&fit=crop&q=80',
+    imgs:[
+      'https://images.unsplash.com/photo-1503235930437-8c6293ba41f5?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1529612700005-e35377bf1415?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=400&fit=crop&q=80',
+    ],
+    desc:'Memorable business card designs that make a lasting first impression. We create cards that reflect your brand and make networking count.',
+    includes:'Front and back design, print-ready file (300 DPI), standard and custom size options.',
+  },
+  {
+    id:14, tag:'MHIZHA CREATIVE', title:'Infographic Design',
+    price:'US$20', badge:'Available',
+    img:'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop&q=80',
+    imgs:[
+      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=600&h=400&fit=crop&q=80',
+    ],
+    desc:'Visually compelling infographics that turn complex data and information into beautiful, shareable content that educates and engages your audience.',
+    includes:'Custom illustrated infographic, web and print versions, up to 3 revisions.',
+  },
+  {
+    id:15, tag:'MHIZHA CREATIVE', title:'Pitch Deck Design',
+    price:'US$55', badge:'Available',
+    img:'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop&q=80',
+    imgs:[
+      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1557804506-669a67965ba0?w=600&h=400&fit=crop&q=80',
+    ],
+    desc:'Investor-ready pitch decks that tell your startup\'s story powerfully. We design decks that communicate your vision and convert investors.',
+    includes:'Up to 20 slides, custom icons, branded template, PDF and PowerPoint formats.',
+  },
+  {
+    id:16, tag:'MHIZHA CREATIVE', title:'Wedding Invitation Design',
+    price:'US$25', badge:'Available',
+    img:'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&h=400&fit=crop&q=80',
+    imgs:[
+      'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1556742393-d75f468bfcb0?w=600&h=400&fit=crop&q=80',
+    ],
+    desc:'Exquisite wedding invitation designs that set the tone for your special day. Elegant, personalised, and memorable invitations for every style.',
+    includes:'Front and back invite, RSVP card, envelope design, print-ready and digital versions.',
+  },
+  {
+    id:17, tag:'MHIZHA CREATIVE', title:'WhatsApp Status Graphics Pack',
+    price:'US$8', badge:'Available',
+    img:'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=600&h=400&fit=crop&q=80',
+    imgs:[
+      'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1611162618071-b39a2ec055fb?w=600&h=400&fit=crop&q=80',
+    ],
+    desc:'Branded WhatsApp status graphics to keep your business top-of-mind. Promote daily deals, announcements, and brand messages through engaging visuals.',
+    includes:'5 custom status graphics, brand-consistent design, mobile-optimised dimensions.',
+  },
+  {
+    id:18, tag:'MHIZHA CREATIVE', title:'Church/Event Programme',
+    price:'US$18', badge:'Available',
+    img:'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&h=400&fit=crop&q=80',
+    imgs:[
+      'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&h=400&fit=crop&q=80',
+    ],
+    desc:'Beautifully designed event programmes for churches, conferences, graduations, and formal events. Professional layouts that guide your attendees.',
+    includes:'Multi-page programme, print-ready PDF, folded format, up to 2 revisions.',
+  },
+  {
+    id:19, tag:'MHIZHA CREATIVE', title:'CV & Resume Design',
+    price:'US$12', badge:'Available',
+    img:'https://images.unsplash.com/photo-1586281380117-5a60ae2050cc?w=600&h=400&fit=crop&q=80',
+    imgs:[
+      'https://images.unsplash.com/photo-1586281380117-5a60ae2050cc?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=600&h=400&fit=crop&q=80',
+    ],
+    desc:'Professional CV and resume designs that help you stand out in the job market. Clean, modern layouts that highlight your skills and experience.',
+    includes:'1-2 page CV design, cover letter template, Word/PDF formats, ATS-friendly version.',
+  },
+  {
+    id:20, tag:'MHIZHA CREATIVE', title:'Product Label Design',
+    price:'US$22', badge:'Available',
+    img:'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop&q=80',
+    imgs:[
+      'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1587049633312-d628ae50a8ae?w=600&h=400&fit=crop&q=80',
+    ],
+    desc:'Eye-catching product label designs for bottles, jars, bags, and packaging. Labels that communicate quality and entice buyers on the shelf.',
+    includes:'Label design, mockup preview, print-ready vector file, multiple size variations.',
+  },
+  {
+    id:21, tag:'MHIZHA CREATIVE', title:'Email Newsletter Design',
+    price:'US$16', badge:'Available',
+    img:'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=600&h=400&fit=crop&q=80',
+    imgs:[
+      'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1517292987719-0369a794ec0f?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=600&h=400&fit=crop&q=80',
+    ],
+    desc:'Beautifully designed email newsletter templates that engage your subscribers. Professional layouts that drive opens, clicks, and conversions.',
+    includes:'HTML email template, mobile-responsive, compatible with Mailchimp and other platforms.',
+  },
+  {
+    id:22, tag:'MHIZHA CREATIVE', title:'Birthday & Party Invitation',
+    price:'US$10', badge:'Available',
+    img:'https://images.unsplash.com/photo-1513151233558-d860c5398176?w=600&h=400&fit=crop&q=80',
+    imgs:[
+      'https://images.unsplash.com/photo-1513151233558-d860c5398176?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop&q=80',
+    ],
+    desc:'Fun, vibrant party invitations for birthdays, baby showers, graduations, and every celebration. Personalised designs that set the mood.',
+    includes:'Digital invite (WhatsApp/social ready), print version, up to 2 revisions.',
+  },
+  {
+    id:23, tag:'MHIZHA CREATIVE', title:'Annual Report Design',
+    price:'US$65', badge:'Available',
+    img:'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=600&h=400&fit=crop&q=80',
+    imgs:[
+      'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=600&h=400&fit=crop&q=80',
+    ],
+    desc:'Professional annual report designs that communicate your organisation\'s achievements with clarity and style. Impress stakeholders and inspire confidence.',
+    includes:'Up to 30-page report, cover design, internal layouts, charts/infographics, print-ready PDF.',
+  },
+  {
+    id:24, tag:'MHIZHA CREATIVE', title:'Social Media Profile Setup',
+    price:'US$20', badge:'Available',
+    img:'https://images.unsplash.com/photo-1611262588024-d12430b98920?w=600&h=400&fit=crop&q=80',
+    imgs:[
+      'https://images.unsplash.com/photo-1611262588024-d12430b98920?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1611162616305-c69b3037c7bb?w=600&h=400&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=600&h=400&fit=crop&q=80',
+    ],
+    desc:'Complete social media profile branding setup for Facebook, Instagram, LinkedIn, and Twitter. Consistent, professional presence across all platforms.',
+    includes:'Profile & cover images for 4 platforms, bio copywriting, branded highlight covers, 5 post templates.',
+  },
+];
+
+const PORTFOLIO = [
+  {
+    tag:'Branding',
+    title:'Restaurant Brand Identity',
+    desc:'Complete brand identity for a Harare restaurant chain.',
+    img:'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&h=420&fit=crop&q=80',
+  },
+  {
+    tag:'Event Design',
+    title:'Annual Corporate Gala Poster',
+    desc:'Large-format event poster for 500+ attendee corporate gala.',
+    img:'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&h=420&fit=crop&q=80',
+  },
+  {
+    tag:'Social Media',
+    title:'Fashion Brand Social Pack',
+    desc:'30-piece social media content pack for a Zim fashion brand.',
+    img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=420&fit=crop&q=80',
+  },
+  {
+    tag:'Logo Design',
+    title:'Tech Startup Logo Suite',
+    desc:'Modern logo and brand system for a tech startup.',
+    img:'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&h=420&fit=crop&q=80',
+  },
+  {
+    tag:'Print Design',
+    title:'Real Estate Brochure Series',
+    desc:'Premium property brochure series for a real estate firm.',
+    img:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=420&fit=crop&q=80',
+  },
+  {
+    tag:'Digital Ads',
+    title:'NGO Campaign Graphics',
+    desc:'Awareness campaign visuals reaching 50,000+ across Zimbabwe.',
+    img:'https://images.unsplash.com/photo-1573164574572-cb89e39749b4?w=600&h=420&fit=crop&q=80',
+  },
+];
+
+const FAQS = [
+  {q:'How do I place an order?',a:'Simply send us a WhatsApp message on +263 71 931 1861 or +263 78 096 2449 with your requirements. We\'ll confirm your order, collect your details, and get started right away.'},
+  {q:'What payment methods do you accept?',a:'We accept EcoCash, OneMoney, bank transfers, and USD cash. Payment is typically 50% upfront and 50% on delivery, but we\'re flexible for trusted clients.'},
+  {q:'How long does a design take?',a:'Most designs are completed within 24-48 hours. Complex projects like brand identities or annual reports may take 3-7 business days. Rush orders are available at an extra fee.'},
+  {q:'Can I request revisions?',a:'Absolutely! Every package includes at least 2-3 rounds of revisions to ensure you\'re completely satisfied with the final product.'},
+  {q:'What file formats will I receive?',a:'You receive high-resolution print-ready files (PDF, PNG, JPEG) and editable source files (AI, PSD, or PUB) depending on your package. We also provide web-optimised versions.'},
+  {q:'Do you offer bulk discounts?',a:'Yes! We offer discounts for bulk orders and long-term partnerships. Contact us to discuss a custom package that fits your budget and needs.'},
+];
+
+// ── RENDER SERVICES ──
+function renderServices(container, items, max){
+  const arr = max ? items.slice(0, max) : items;
+  container.innerHTML = arr.map((s,i) => `
+    <div class="service-card" onclick="openDetail(${s.id})">
+      <img class="service-card-img" src="${s.img}" alt="${s.title}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&h=400&fit=crop&q=80'">
+      <div class="service-card-body">
+        <div class="service-card-tag">${s.tag}</div>
+        <h3>${s.title}</h3>
+        <p>${s.desc.substring(0,80)}...</p>
+        <div class="card-footer">
+          <div>
+            <div class="service-card-price">${s.price} <span>starting from</span></div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="heart-btn" onclick="event.stopPropagation()">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <button class="add-btn" onclick="event.stopPropagation();window.open('https://wa.me/263719311861?text=I want to order: ${encodeURIComponent(s.title)}','_blank')">
+              <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderPortfolio(){
+  const g = document.getElementById('portfolioGrid');
+  g.innerHTML = PORTFOLIO.map(p => `
+    <div class="portfolio-card">
+      <img class="portfolio-card-img" src="${p.img}" alt="${p.title}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&h=420&fit=crop&q=80'">
+      <div class="portfolio-card-body">
+        <div class="portfolio-tag">${p.tag}</div>
+        <h3>${p.title}</h3>
+        <p>${p.desc}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderFAQ(container){
+  container.innerHTML = FAQS.map(f => `
+    <div class="faq-item">
+      <button class="faq-header" onclick="toggleFaq(this)">
+        ${f.q}
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <div class="faq-body">${f.a}</div>
+    </div>
+  `).join('');
+}
+
+// ── DETAIL ──
+function openDetail(id){
+  const s = SERVICES.find(x=>x.id===id);
+  if(!s) return;
+  document.getElementById('detailTitle').textContent = s.title;
+  document.getElementById('detailTag').textContent = s.tag;
+  document.getElementById('detailPrice').textContent = s.price;
+  document.getElementById('detailBadge').textContent = s.badge;
+  document.getElementById('detailBreadcrumb').textContent = s.title;
+  document.getElementById('detailDesc').textContent = s.desc;
+  document.getElementById('detailIncludes').textContent = s.includes;
+
+  const mainImg = document.getElementById('detailMainImg');
+  mainImg.src = s.imgs[0];
+  mainImg.alt = s.title;
+
+  const thumbRow = document.getElementById('detailThumbs');
+  thumbRow.innerHTML = s.imgs.map((img,i) => `
+    <img class="thumb ${i===0?'active':''}" src="${img}" alt="${s.title} ${i+1}" 
+      onclick="switchImg(this,'${img}')"
+      onerror="this.style.display='none'" loading="lazy">
+  `).join('');
+
+  // related
+  const related = SERVICES.filter(x=>x.id!==id).slice(0,4);
+  renderServices(document.getElementById('relatedServices'), related);
+
+  // faq
+  renderFAQ(document.getElementById('detailFaqList'));
+
+  document.getElementById('detailView').classList.add('open');
+  document.body.style.overflow='hidden';
+  document.getElementById('detailView').scrollTop = 0;
+}
+
+function closeDetail(){
+  document.getElementById('detailView').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function switchImg(thumb, src){
+  document.getElementById('detailMainImg').src = src;
+  document.querySelectorAll('.thumb').forEach(t=>t.classList.remove('active'));
+  thumb.classList.add('active');
+}
+
+function toggleAcc(btn){
+  const item = btn.closest('.acc-item');
+  item.classList.toggle('open');
+}
+
+// ── FAQ toggle ──
+function toggleFaq(btn){
+  const item = btn.closest('.faq-item');
+  item.classList.toggle('open');
+}
+
+// ── HERO SLIDER ──
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.slide-dots button');
+function goSlide(n){
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+  currentSlide = n;
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('active');
+}
+setInterval(()=> goSlide((currentSlide+1) % slides.length), 5000);
+
+// ── MOBILE MENU ──
+function toggleMenu(){
+  const menu = document.getElementById('mobileMenu');
+  const btn = document.getElementById('hamburger');
+  menu.classList.toggle('open');
+  btn.classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+function showHome(){
+  closeDetail();
+}
+
+// ── INIT ──
+renderServices(document.getElementById('servicesGrid'), SERVICES);
+renderPortfolio();
+renderFAQ(document.getElementById('faqList'));
+</script>
+</body>
+</html>
